@@ -12,7 +12,7 @@ The *deploy* script will create the EC2 game instances and provision them.  Befo
 
 It is easier to deploy from an existing EC2 instance that has the EC2 CLI tools and dependencies already installed. If you're using your own computer, then it needs to have Java and the EC2 CLI tools installed.  See the [EC2 Command Line reference](http://docs.aws.amazon.com/AWSEC2/latest/CommandLineReference/set-up-ec2-cli-linux.html) for instructions.
 
-These instructions assume you are deploying from an Amazon Linux 2015.03 instance.  (Note that gcc and its dependencies will be installed/updated.)
+These instructions assume you are deploying from an Amazon Linux 2015.03 (or later) instance.  (Note that gcc and its dependencies will be installed/updated.)
 
 1. Unpack/clone the ru-game git repo
 1. cd ru-game

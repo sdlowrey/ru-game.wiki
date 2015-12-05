@@ -1,6 +1,5 @@
-# Basic Synchronous Client
+# Constraints
 
-## Constraints
 * one server (game) process, one client (player) process
 * one game at a time (1 solution, 1 player, 1+ questions, 1 guess, 1 result)
 * two queues (server_in and server_out)
@@ -10,7 +9,7 @@
 * synchronous client UI
 * scoreboard state maintained by client only for duration of execution
 
-## Client
+# Client
 
 - Get user name
 - Initialize stats
@@ -20,8 +19,9 @@ The  input loop reads a user command and executes the associated function.  If t
 
 Each command is associated with a function.
 
-    start() 
-      send start message
+    start()
+      create client queue
+      send start message (user name, user queue name)
       wait for response
       if response is ok: 
         init game stats
@@ -32,19 +32,22 @@ Each command is associated with a function.
 
     quit()
       if game not started:
-        print thanks and exit input loop
+        delete user queue
+        print thanks
+        exit input loop
       # else game in progress
       confirm quit
       send stop message
       wait for response
       if response ok: 
         print thanks
-        exit input loop
-      if timeout: 
-        print something and exit loop
+      else if timeout:
+        print timeout message
       else: 
-        print message and thanks
-        exit loop
+        print message
+      print thanks
+      delete user queue
+      exit loop
     ask()
       get player input
       parse the input for validity
@@ -73,23 +76,24 @@ Each command is associated with a function.
       print player stats
       print all questions asked last game
 
-## Server
+# Server
 
-The server runs in an input loop that reads an incoming message, executes the associated function, and sends a response.  When a quit message is received, delete the game instance and continue waiting.
+The server creates a queue and then enters an input loop.  The loop polls the queue until a message is received, parses and validates the message, executes the associated function, and sends a response.  
+
+When a quit message is received, the  and continue waiting.
 
 Each message is associated with a function.
 
-    start()
-      if game in progress, respond and return
-      create user id if new name
-      send game+user response
+    start(user_name, user_queue)
+      if game in progress: send error response and return
+      create a new game instance for user+queue
+      send game_id+user_id response
       set game state to started
 
     ask()
       validate game+user in progress
-      if invalid: send error response and return
       parse question
-      if invalid: send error response and return
+      if invalid question: send error response and return
       increment question count
       determine answer
       send answer (with game+user)

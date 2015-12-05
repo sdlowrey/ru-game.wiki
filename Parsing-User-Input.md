@@ -1,6 +1,6 @@
 # Intro
 
-The solution to every game is a word.  The word is a noun and can refer only to a general object.  To help the user find the solution by asking questions with yes/no answers, the word has attributes associated with it.  Predicates and conditionals in 
+The solution to every game is a word.  The word is a noun and can refer only to a general object.  To help the user find the solution by asking questions with yes/no answers, the word has attributes associated with it.
 
 User input comes in the form of strings that represent questions or guesses. These strings need to be parsed and understood so that a response can be generated.  
 

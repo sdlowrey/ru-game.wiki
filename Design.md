@@ -2,12 +2,13 @@ The initial design is very basic. The idea is to make a "functional sketch" to g
 
 # Constraints
 
-For the sake of the basic design, some additional constraints/requirements can be applied.
+For a first iteration, some additional constraints/requirements can be applied.
 
 * one server (game) process, one client (player) process
 * one game at a time (1 solution, 1 player, 1+ questions, 1 guess, 1 result)
-* two queues (server_in and server_out)
-* client and server get the queue urls by name
+* two queues: one for server requests and one for client responses
+* the client sends its queue name in the Start message
+* the server queue name is well-known and exists in the same namespace as the client
 * a few solutions each with a few simple attributes
 * basic question predicates: ==, <, >
 * synchronous client UI

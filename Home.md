@@ -1,6 +1,6 @@
 # Intro
 
-The ru-game is a simple client-server programming exercise.
+The ru-game is a simple client-server programming exercise.  For installation information, see [[Deployment]].
 
 # Problem
 

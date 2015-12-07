@@ -59,4 +59,4 @@ The game ends when you make a guess.  You can start another right away.
 
 The server can be stopped by pressing `ctrl-c` in the console window that it's attached to.  This interrupt will be handled gracefully.  The AWS queue will be deleted and the process will shutdown.
 
-When shut dow
+Because of Amazon SQS policy, the server cannot be re-started for about one minute.  If you try, the process will inform you of this restriction and then exit.

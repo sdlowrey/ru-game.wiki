@@ -2,24 +2,22 @@
 
 _Current as of Amazon Linux AMI release 2015.09_
 
-The best way to deploy is from an existing Amazon Linux EC2 instance. If you're using your own computer, then it needs to have Java and the EC2 CLI tools installed.  See the [EC2 Command Line reference](http://docs.aws.amazon.com/AWSEC2/latest/CommandLineReference/set-up-ec2-cli-linux.html) for instructions.
+These instructions assume you are deploying on a fresh Amazon Linux 2015.03 (or later) t2.micro instance but should work fine on any Linux/Mac system with virtualenv installed.  (I tested with the server running on EC2 and the client on a Mac.)
 
-The *deploy* script will create the EC2 game instances and provision them.  Before you run it, you need to gather some AWS account information:
+The client and server both require AWS access, so you need a credentials file (~/.aws/credentials) with valid account info and a default region.
 
-* Name of a file containing an AWS keypair.
-* ID of a security group that allows SSH
-* ID of a VPC and subnet within that VPC
+## Running the Server
 
-It is easier to deploy from an existing EC2 instance that has the EC2 CLI tools and dependencies already installed. If you're using your own computer, then it needs to have Java and the EC2 CLI tools installed.  See the [EC2 Command Line reference](http://docs.aws.amazon.com/AWSEC2/latest/CommandLineReference/set-up-ec2-cli-linux.html) for instructions.
+1. Confirm that ~/.aws/credentials is installed and correct.
+1. Unpack the ru-game git repo
+1. Run the following commands
 
-These instructions assume you are deploying from an Amazon Linux 2015.03 (or later) instance.  (Note that gcc and its dependencies will be installed/updated.)
+    cd ru-game
+    ./deploy
+    ./ru-game --server
 
-1. Unpack/clone the ru-game git repo
-1. cd ru-game
-1. cp ec2.cfg.template ec2.cfg
-1. Edit ec2.cfg
-  1. Set the KEY variable to the base file name of your AWS keypair.
-  1. Set the SG variable to the Security Group ID.
-  1. Set the VPC and SUBNET variables.
-1. ./deploy
+## Running the Client
+
+Same as the previous section, but omit the --server option.
+
 

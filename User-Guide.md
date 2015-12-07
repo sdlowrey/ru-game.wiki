@@ -1,8 +1,8 @@
 # The Game
 
-The ru-game (named for mathematicians [Alfréd Rényi](https://en.wikipedia.org/wiki/Alfr%C3%A9d_R%C3%A9nyi) and [Stanislaw Ulam](https://en.wikipedia.org/wiki/Stanislaw_Ulam) is a very simplistic take on [Twenty Questions](https://en.wikipedia.org/wiki/Twenty_Questions). All of the solutions come from a certain category, which is current Olympic sports.  
+The ru-game (named for mathematicians [Alfréd Rényi](https://en.wikipedia.org/wiki/Alfr%C3%A9d_R%C3%A9nyi) and [Stanislaw Ulam](https://en.wikipedia.org/wiki/Stanislaw_Ulam) is a very simplistic take on [Twenty Questions](https://en.wikipedia.org/wiki/Twenty_Questions). All of the solutions come from a certain category, which in this edition is *current Olympic sports*.  
 
-The solutions are limited and the ways in which you can ask questions are (super) limited. You can ask about things related to the actions that take place or things that are used in these sports.
+The solutions are limited and the ways in which you can ask questions are (super) limited. You can ask about things related to the actions that take place or things that are used in Olympic sports.  If the server is not sure what you're asking, it will simply respond with "no". Lies are entirely possible (but never intentional).
 
 The object is to guess the solution (chosen randomly by the server/player) by asking only questions that have a yes/no answer. To make up for the limited query parsing capabilities, this game doesn't care how many questions you ask.  The game ends when you guess the answer -- right or wrong.
 

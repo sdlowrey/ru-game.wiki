@@ -2,7 +2,9 @@
 
 The ru-game is a simple client-server programming exercise.  For installation information, see [[Deployment]].
 
-# Problem
+The initial challenge is stated in the following sections.
+
+# Challenge
 
 Implement a guessing game over Amazon Simple Queuing Service (SQS). SQS is a web service from AWS, so an AWS account will be required to complete this task. This project should easlly fit into the SQS free tier.
 
@@ -20,7 +22,7 @@ Once the user thinks they know what the solution is, they can guess using the "G
 
 Supporting things like multiple concurrent games, multiple users, score-boards, unit tests, and other neat features are great!
 
-# Assumptions and Constraints
+## Assumptions and Constraints
 
 The client will be used by a human. It can either be a command line utility, an interactive prompt, or anything else that lets a user submit questions and guesses.
 
